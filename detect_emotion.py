@@ -2,13 +2,10 @@ import cv2
 import numpy as np
 from tensorflow.keras.models import load_model
 
-# Load model
 model = load_model("model/emotion_model.h5")
 
-# Emotion labels
 labels = ['Angry', 'Disgust', 'Fear', 'Happy', 'Neutral', 'Sad', 'Surprise']
 
-# Load Haar Cascade for face detection
 face_classifier = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 
 cap = cv2.VideoCapture(0)
@@ -40,3 +37,4 @@ while True:
 
 cap.release()
 cv2.destroyAllWindows()
+
