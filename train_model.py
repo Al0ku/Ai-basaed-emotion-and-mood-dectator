@@ -3,15 +3,12 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Conv2D, MaxPooling2D, Dropout, Flatten, Dense
 
-# Correct paths (raw string to avoid escape errors)
 train_dir = r"C:\AI-ML PROJECT\EmotionDetector\dataset\train"
 val_dir   = r"C:\AI-ML PROJECT\EmotionDetector\dataset\test"   # using test as validation
 
-# Data generators
 train_datagen = ImageDataGenerator(rescale=1./255)
 val_datagen = ImageDataGenerator(rescale=1./255)
 
-# Train generator
 train_gen = train_datagen.flow_from_directory(
     train_dir,
     target_size=(48,48),
@@ -29,7 +26,6 @@ val_gen = val_datagen.flow_from_directory(
 )
 
 
-# Model
 model = Sequential([
     Conv2D(32, (3,3), activation='relu', input_shape=(48,48,1)),
     MaxPooling2D(2,2),
@@ -61,4 +57,5 @@ history = model.fit(
 
 # Save model
 model.save("model/emotion_model.h5")
+
 print("Model saved as emotion_model.h5")
